@@ -1,5 +1,8 @@
 """Discount rules for different customer types."""
 
+STUDENT_DISCOUNT_RATE = 0.20
+STUDENT_MAX_SAVING = 5
+
 
 def _percentage_discount(total, percentage):
     discounted = total - (total * percentage)
@@ -8,9 +11,9 @@ def _percentage_discount(total, percentage):
 
 def student_discount(total):
     # 20% off, but the student discount is capped at £5
-    saving = total * 0.20
-    if saving > 5:
-        saving = 5
+    saving = total * STUDENT_DISCOUNT_RATE
+    if saving > STUDENT_MAX_SAVING:
+        saving = STUDENT_MAX_SAVING
     discounted = total - saving
     discounted = round(discounted, 2)
     return discounted
