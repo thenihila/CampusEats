@@ -14,9 +14,7 @@ def student_discount(total):
     saving = total * STUDENT_DISCOUNT_RATE
     if saving > STUDENT_MAX_SAVING:
         saving = STUDENT_MAX_SAVING
-    discounted = total - saving
-    discounted = round(discounted, 2)
-    return discounted
+    return round(total - saving, 2)
 
 
 def staff_discount(total):
@@ -33,4 +31,4 @@ def senior_discount(total):
 
 
 def discount_label(pct: float) -> int:
-    return "{}% off".format(int(pct * 100))
+    return f"{int(pct * 100)}% off"

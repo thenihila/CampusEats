@@ -1,5 +1,6 @@
 from campuseats.discounts import (
     bulk_discount,
+    discount_label,
     senior_discount,
     staff_discount,
     student_discount,
@@ -19,3 +20,7 @@ def test_other_discounts_are_plain_percentages():
     assert staff_discount(100.0) == 85.0
     assert bulk_discount(100.0) == 90.0
     assert senior_discount(100.0) == 75.0
+
+
+def test_discount_label():
+    assert discount_label(0.20) == "20% off"
